@@ -16,6 +16,7 @@ const Homecontact = () => {
     phone: "",
     msg: "",
   });
+
   const [loading, setLoading] = useState(false);
   const [spinner, setSpinner] = useState(false);
 
@@ -34,31 +35,28 @@ const Homecontact = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     setSpinner(true);
+
+    const formData = new FormData();
+    formData.append("fname", input.fname);
+    formData.append("lname", input.lname);
+    formData.append("email", input.email);
+    formData.append("phone", input.phone);
+    formData.append("msg", input.msg);
     try {
-      axios({
-        method: "post",
-        url: "https://aabraxconveyor.com/mail.php",
-        withCredentials: false,
-        header: "Access-Control-Allow-Origin: *",
-        data: {
-          fname: input.fname,
-          lname: input.lname,
-          email: input.email,
-          phone: input.phone,
-          msg: input.msg,
-        },
-      }).then((res) => {
-        console.log(res);
-        setInput({
-          fname: "",
-          lname: "",
-          email: "",
-          phone: "",
-          msg: "",
+      axios
+        .post("https://aabraxconveyor.com/mail.php", formData)
+        .then((res) => {
+          console.log(res);
+          setInput({
+            fname: "",
+            lname: "",
+            email: "",
+            phone: "",
+            msg: "",
+          });
+          setSpinner(false);
+          setLoading(true);
         });
-        setSpinner(false);
-        setLoading(true);
-      });
     } catch (error) {
       console.log(error);
     }
@@ -83,7 +81,9 @@ const Homecontact = () => {
                   <IoLocationSharp className="icons" />
                 </div>
                 <div>
-                  <b className="info-heading">Address:</b> Delhi Road Vill., Karanpur Kala, Anoopshahr, Distt Bulandshahr, U.P.-203390, INDIA
+                  <b className="info-heading">Address:</b> Delhi Road Vill.,
+                  Karanpur Kala, Anoopshahr, Distt Bulandshahr, U.P.-203390,
+                  INDIA
                 </div>
               </div>
               <div className="info-row">
@@ -100,7 +100,8 @@ const Homecontact = () => {
                   <FaTelegramPlane className="icons" />
                 </div>
                 <div className="word-break">
-                  <b className="info-heading">Email:</b> aabraxoverheadconveyor@gmail.com
+                  <b className="info-heading">Email:</b>{" "}
+                  aabraxoverheadconveyor@gmail.com
                 </div>
               </div>
               <div className="info-row">
@@ -108,7 +109,8 @@ const Homecontact = () => {
                   <FaGlobeAsia className="icons" />
                 </div>
                 <div>
-                  <b className="info-heading">Website:</b> www.aabraxconveyor.com
+                  <b className="info-heading">Website:</b>{" "}
+                  www.aabraxconveyor.com
                 </div>
               </div>
             </div>

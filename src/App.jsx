@@ -7,20 +7,23 @@ import About from "./pages/About";
 import Contactus from "./pages/Contactus";
 import NotFound from "./pages/NotFound";
 import Footer from "./components/Footer";
+import { HelmetProvider } from "react-helmet-async";
 function App() {
   return (
     <>
       <BrowserRouter>
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />}></Route>
-          <Route path="/product/:id" element={<Product />}></Route>
-          <Route path="/solution/:id" element={<Solutions />}></Route>
-          <Route path="/about" element={<About />}></Route>
-          <Route path="/contact" element={<Contactus />}></Route>
-          <Route path="*" element={<NotFound />}></Route>
-        </Routes>
-        <Footer />
+        <HelmetProvider>
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<Home />}></Route>
+            <Route path="/product/:id" element={<Product />}></Route>
+            <Route path="/solution/:id" element={<Solutions />}></Route>
+            <Route path="/about" element={<About />}></Route>
+            <Route path="/contact" element={<Contactus />}></Route>
+            <Route path="*" element={<NotFound />}></Route>
+          </Routes>
+          <Footer />
+        </HelmetProvider>
       </BrowserRouter>
     </>
   );

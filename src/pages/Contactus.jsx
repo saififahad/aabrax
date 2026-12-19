@@ -32,19 +32,14 @@ const Contactus = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     setSpinner(true);
-    axios({
-      method: "post",
-      url: "https://aabraxconveyor.com/mail.php",
-      withCredentials: false,
-      header: "Access-Control-Allow-Origin: *",
-      data: {
-        fname: input.fname,
-        lname: input.lname,
-        email: input.email,
-        phone: input.phone,
-        msg: input.msg,
-      },
-    })
+    const formData = new FormData();
+    formData.append("fname", input.fname);
+    formData.append("lname", input.lname);
+    formData.append("email", input.email);
+    formData.append("phone", input.phone);
+    formData.append("msg", input.msg);
+    axios
+      .post("https://aabraxconveyor.com/mail.php", formData)
       .then((res) => {
         console.log(res);
         setInput({

@@ -16,6 +16,14 @@ const Home = () => {
   }, []);
   return (
     <>
+      <Helmet>
+        <meta
+          property="og:description"
+          content="Explore AabraxConveyor for cutting-edge conveyor solutions designed for efficiency, reliability, and performance in various industries."
+        />
+        <meta property="og:site_name" content="aabraxconveyor" />
+        <meta property="og:title" content="Aabrax | Home" />
+      </Helmet>
       <Hero />
       <Homeabout />
       <ProductsCarousel />
